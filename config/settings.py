@@ -91,15 +91,4 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 GITHUB_USERNAME = os.environ.get("GITHUB_USERNAME", "AmirSaeedGolbazi")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 GITHUB_CACHE_TTL_SECONDS = int(os.environ.get("GITHUB_CACHE_TTL_SECONDS", "300"))
-EXCLUDED_REPOS = set(
-    _env_list(
-        "EXCLUDED_REPOS",
-        [
-            "F35-Persian-Information",
-            "AmirSaeedGolbazi",
-            "personal-website",
-            "personal-site",
-            "AmirSaeedGolbazi-Portfolio",
-        ],
-    )
-)
+EXCLUDED_REPOS = set(_env_list("EXCLUDED_REPOS", []))
