@@ -11,6 +11,14 @@ HEADERS = {
 }
 
 
+def _github_headers():
+    headers = dict(HEADERS)
+    token = getattr(settings, "GITHUB_TOKEN", "")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
 def _is_fresh(state):
     if not state:
         return False
@@ -31,7 +39,7 @@ def fetch_github_repos(force_refresh=False):
 
     url = f"{GITHUB_API_BASE}/users/{settings.GITHUB_USERNAME}/repos?per_page=100&sort=updated"
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=10)
+        resp = requests.get(url, headers=_github_headers(), timeout=10)
         resp.raise_for_status()
         raw_repos = resp.json()
     except requests.RequestException as exc:
@@ -93,7 +101,7 @@ def fetch_github_profile(force_refresh=False):
 
     url = f"{GITHUB_API_BASE}/users/{settings.GITHUB_USERNAME}"
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=10)
+        resp = requests.get(url, headers=_github_headers(), timeout=10)
         resp.raise_for_status()
         data = resp.json()
         profile = {
